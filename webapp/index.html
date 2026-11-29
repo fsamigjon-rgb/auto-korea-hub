@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>AUTO KOREA HUB</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--bg:#fff;--gray:#f2f3f6;--line:#e8e9ed;--text:#212124;--sub:#868b94;--or:#ff6f0f;--or2:#fff1e8;--mint:#e3f6f1;--mintt:#0a8f6b;--bad:#e5484d}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+button{font-family:inherit}
+header{position:sticky;top:0;z-index:5;background:#fff;padding:10px 14px 8px;border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;gap:8px;min-height:34px}
+.top h1{flex:1;font-size:19px;margin:0;font-weight:800;letter-spacing:.3px}
+.top h1 b{color:var(--or)}
+.ib{background:none;border:0;font-size:22px;padding:8px 10px;min-width:40px;min-height:40px;cursor:pointer;color:var(--text);line-height:1}
+.lang{display:flex;gap:3px}
+.lang button{background:var(--gray);color:var(--sub);border:0;border-radius:8px;padding:9px 9px;min-height:36px;font-size:12px;font-weight:700;cursor:pointer}
+.lang button.on{background:var(--or);color:#fff}
+.sbox{display:flex;align-items:center;gap:8px;background:var(--gray);border-radius:10px;padding:0 12px;margin-top:8px}
+.sbox input{flex:1;border:0;background:none;outline:none;padding:11px 0;font-size:15px;color:var(--text);min-width:0}
+.sbox span{color:var(--sub);font-size:15px}
+main{padding:0 14px}
+.sec{font-size:17px;font-weight:800;margin:20px 0 10px}
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 6px;margin-top:16px}
+.cat{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;color:var(--text);font-size:11.5px;font-weight:600;text-align:center;padding:0}
+.cat .ic{width:54px;height:54px;border-radius:18px;background:var(--gray);display:flex;align-items:center;justify-content:center;font-size:25px}
+.cat:active .ic{background:var(--or2)}
+.cat.hot .ic{background:var(--or2)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px 10px}
+.pc{cursor:pointer;min-width:0}
+.pc .im{position:relative;aspect-ratio:1/1;border-radius:12px;background:var(--gray);overflow:hidden}
+.pc img{width:100%;height:100%;object-fit:cover;display:block}
+.sk{animation:pulse 1.1s infinite alternate}.sk2{height:14px;width:70%;background:var(--gray);border-radius:6px;animation:pulse 1.1s infinite alternate}@keyframes pulse{from{opacity:.5}to{opacity:1}}
+.noimg{height:100%;display:flex;align-items:center;justify-content:center;font-size:40px;opacity:.35}
+.pc .t{font-size:14px;margin:8px 0 2px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+.pc .m{font-size:12px;color:var(--sub);margin-bottom:3px}
+.pc .p{font-size:16px;font-weight:800}
+.pc .p small{font-size:11px;font-weight:500;color:var(--sub);margin-left:4px}
+.tag{position:absolute;left:6px;top:6px;font-size:10.5px;font-weight:700;padding:3px 7px;border-radius:6px;background:var(--mint);color:var(--mintt)}
+.tag.bad{background:#fde8e8;color:var(--bad)}
+.hb{position:absolute;right:4px;bottom:4px;background:rgba(255,255,255,.85);border:0;border-radius:16px;width:30px;height:30px;font-size:16px;cursor:pointer;line-height:1}
+.more{display:block;width:100%;margin:22px 0 6px;padding:14px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:15px;font-weight:700;cursor:pointer;color:var(--text)}
+.row{display:flex;align-items:center;gap:12px;padding:12px 2px;border-bottom:1px solid var(--line);cursor:pointer;background:none;border-left:0;border-right:0;border-top:0;width:100%;text-align:left;font-size:15px;color:var(--text)}
+.row .c{width:38px;height:38px;border-radius:19px;background:var(--gray);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--or);flex:0 0 auto}
+.row .n{flex:1}.row .ch{color:#b8bcc4;font-size:20px}
+.tabs2{display:flex;margin:6px 0 4px;border-bottom:1px solid var(--line)}
+.tabs2 button{flex:1;background:none;border:0;padding:12px;font-size:15px;font-weight:700;color:var(--sub);border-bottom:2px solid transparent;cursor:pointer}
+.tabs2 button.on{color:var(--text);border-bottom-color:var(--text)}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:12px 0 4px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;padding:7px 13px;background:#fff;border:1px solid var(--line);color:var(--text);border-radius:18px;font-size:13px;cursor:pointer;white-space:nowrap}
+.chip.on{background:var(--text);border-color:var(--text);color:#fff}
+.hint{background:var(--or2);border-radius:10px;padding:10px 12px;font-size:12.5px;color:#7a3b0a;line-height:1.4;margin:10px 0}
+.msg{text-align:center;color:var(--sub);padding:44px 10px}
+.msg button{margin-top:12px;background:var(--or);color:#fff;border:0;border-radius:10px;padding:10px 18px;font-weight:700;cursor:pointer}
+.ttl{font-size:20px;font-weight:800;margin:14px 0 2px}
+.cnt{font-size:12px;color:var(--sub);margin-bottom:6px}
+/* detail */
+.gal{position:relative;margin:0 -14px}
+.gs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;background:var(--gray)}
+.gs::-webkit-scrollbar{display:none}
+.gs .sl{flex:0 0 100%;scroll-snap-align:center;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center}
+.gs img{width:100%;height:100%;object-fit:cover;display:block}
+.gc{position:absolute;right:12px;bottom:12px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;padding:3px 10px;border-radius:12px}
+.dt{font-size:20px;font-weight:800;margin:14px 0 4px;line-height:1.3;word-break:break-word}
+.dm{color:var(--sub);font-size:13px}
+.specs{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:16px 0}
+.specs div{background:#fff;padding:12px}
+.specs small{display:block;color:var(--sub);font-size:11.5px;margin-bottom:2px}
+.specs b{font-size:14px}
+.mgr{display:flex;align-items:center;gap:12px;background:var(--gray);border-radius:12px;padding:12px;margin:8px 0}
+.mgr .c{width:44px;height:44px;border-radius:22px;background:var(--or);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:18px}
+.mgr b{display:block}.mgr span{font-size:12px;color:var(--sub)}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;z-index:6}
+.bar .hv{background:none;border:0;border-right:1px solid var(--line);font-size:24px;padding:0 12px 0 0;cursor:pointer;line-height:1}
+.bar .pr{flex:1;min-width:0}.bar .pr b{font-size:18px;display:block}.bar .pr small{color:var(--sub);font-size:11.5px}
+.cta{background:var(--or);color:#fff;border:0;border-radius:10px;padding:13px 16px;font-size:14.5px;font-weight:800;cursor:pointer;white-space:nowrap}
+.cta2{background:var(--gray);color:var(--text);border:0;border-radius:10px;padding:13px 12px;font-size:16px;cursor:pointer}
+
+.blk{border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0}
+.blk h3{font-size:15px;margin:0 0 8px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.chips button{border:1px solid var(--line);background:#fff;border-radius:16px;padding:6px 12px;font-size:13px;font-weight:700;cursor:pointer;color:var(--text)}
+.chips button.on{background:var(--or);color:#fff;border-color:var(--or)}
+.crow{display:flex;justify-content:space-between;font-size:13.5px;padding:3px 0}
+.crow.t{border-top:1px solid var(--line);margin-top:6px;padding-top:8px;font-size:16px;font-weight:800}
+.small{font-size:11.5px;color:var(--sub);margin-top:6px;line-height:1.4}
+.ok{color:#0a8f6b;font-weight:700}.bad{color:#e5484d;font-weight:700}
+.pn{display:flex;justify-content:space-between;font-size:13px;padding:3px 0;border-bottom:1px dashed var(--line)}
+.rv{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0}
+.rv b{display:block}.rv .st{color:var(--or)}
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sg .it{background:var(--gray);border-radius:12px;overflow:hidden;font-size:12.5px;font-weight:600}
+.sg img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}.sg .it div{padding:6px 8px}
+.stats{display:flex;gap:8px;margin:12px 0}.stats div{flex:1;background:var(--gray);border-radius:12px;padding:12px;text-align:center;font-size:12px;color:var(--sub)}.stats b{display:block;font-size:22px;color:var(--or)}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><button class="ib" id="bk" style="display:none">←</button><h1 id="ht"></h1><button class="ib" id="fv">♡</button>
+  <div class="lang"><button id="lu">UZ</button><button id="lr">RU</button><button id="le">EN</button><button id="lk">한</button></div></div>
+ <div class="sbox"><span>🔍</span><input id="q" type="search" autocomplete="off" enterkeyhint="search"></div>
+</header>
+<main id="main"></main>
+<div id="barwrap"></div>
+
+<script>
+window.addEventListener("error", e => {
+  try {
+    let b = document.getElementById("errb");
+    if (!b) { b = document.createElement("div"); b.id = "errb"; b.style.cssText = "position:fixed;left:0;right:0;top:0;z-index:99;background:#e5484d;color:#fff;font-size:11px;padding:4px 8px"; document.body.append(b); b.onclick = () => b.remove(); }
+    b.textContent = "JS: " + (e.message || "xato") + " @" + (e.lineno || "");
+  } catch (x) {}
+});
+const tg = window.Telegram && window.Telegram.WebApp;
+if (tg) { try { tg.ready(); tg.expand(); } catch (e) {} }
+
+const DOM = [
+ {n:"Hyundai", ko:"현대", m:[["Avante","아반떼"],["Sonata","쏘나타"],["Grandeur","그랜저"],["Santa Fe","싼타페"],["Tucson","투싼"],["Palisade","팰리세이드"],["Kona","코나"],["Casper","캐스퍼"],["Staria","스타리아"],["Starex","스타렉스"],["Porter","포터"],["Venue","베뉴"],["Veloster","벨로스터"],["Maxcruz","맥스크루즈"],["Nexo","넥쏘"],["Ioniq","아이오닉"]]},
+ {n:"Kia", ko:"기아", m:[["K3","K3"],["K5","K5"],["K7","K7"],["K8","K8"],["K9","K9"],["Morning","모닝"],["Ray","레이"],["Sorento","쏘렌토"],["Sportage","스포티지"],["Carnival","카니발"],["Seltos","셀토스"],["Niro","니로"],["Mohave","모하비"],["Bongo","봉고"],["Stinger","스팅어"],["Soul","쏘울"],["Stonic","스토닉"],["EV6","EV6"],["EV9","EV9"],["Carens","카렌스"]]},
+ {n:"Genesis", ko:"제네시스", m:[["G70","G70"],["G80","G80"],["G90","G90"],["GV60","GV60"],["GV70","GV70"],["GV80","GV80"]]},
+ {n:"Chevrolet", ko:"쉐보레(GM대우)", m:[["Spark","스파크"],["Malibu","말리부"],["Trax","트랙스"],["Trailblazer","트레일블레이저"],["Equinox","이쿼녹스"],["Bolt","볼트"],["Orlando","올란도"],["Cruze","크루즈"]]},
+ {n:"KG Mobility", ko:"KG모빌리티(쌍용)", m:[["Torres","토레스"],["Tivoli","티볼리"],["Rexton","렉스턴"],["Korando","코란도"],["Musso","무쏘"]]},
+ {n:"Renault Korea", ko:"르노코리아(삼성)", m:[["SM6","SM6"],["QM6","QM6"],["XM3","XM3"],["SM5","SM5"],["SM3","SM3"]]}
+];
+const IMP = [
+ {n:"Mercedes-Benz", ko:"벤츠", m:[["C-Class","C-클래스"],["E-Class","E-클래스"],["S-Class","S-클래스"],["A-Class","A-클래스"],["CLA","CLA-클래스"],["GLA","GLA-클래스"],["GLC","GLC-클래스"],["GLE","GLE-클래스"],["GLS","GLS-클래스"],["G-Class","G-클래스"],["CLS","CLS-클래스"]]},
+ {n:"BMW", ko:"BMW", m:[["1 Series","1시리즈"],["2 Series","2시리즈"],["3 Series","3시리즈"],["4 Series","4시리즈"],["5 Series","5시리즈"],["6 Series","6시리즈"],["7 Series","7시리즈"],["X1","X1"],["X3","X3"],["X4","X4"],["X5","X5"],["X6","X6"],["X7","X7"],["Z4","Z4"]]},
+ {n:"Audi", ko:"아우디", m:[["A3","A3"],["A4","A4"],["A5","A5"],["A6","A6"],["A7","A7"],["A8","A8"],["Q3","Q3"],["Q5","Q5"],["Q7","Q7"],["Q8","Q8"],["TT","TT"]]},
+ {n:"Volkswagen", ko:"폭스바겐", m:[["Golf","골프"],["Tiguan","티구안"],["Passat","파사트"],["Arteon","아테온"],["Touareg","투아렉"]]},
+ {n:"Volvo", ko:"볼보", m:[["XC40","XC40"],["XC60","XC60"],["XC90","XC90"],["S60","S60"],["S90","S90"],["V60","V60"]]},
+ {n:"Toyota", ko:"토요타", m:[["Camry","캠리"],["Prius","프리우스"],["RAV4","RAV4"],["Sienna","시에나"],["Crown","크라운"]]},
+ {n:"Lexus", ko:"렉서스", m:[["ES","ES"],["RX","RX"],["NX","NX"],["LS","LS"],["UX","UX"]]},
+ {n:"Honda", ko:"혼다", m:[["Accord","어코드"],["CR-V","CR-V"],["Odyssey","오딧세이"]]},
+ {n:"Nissan", ko:"닛산", m:[]},
+ {n:"Tesla", ko:"테슬라", m:[["Model 3","모델 3"],["Model Y","모델 Y"],["Model S","모델 S"],["Model X","모델 X"]]},
+ {n:"Porsche", ko:"포르쉐", m:[["Cayenne","카이엔"],["Panamera","파나메라"],["Macan","마칸"],["911","911"],["Taycan","타이칸"]]},
+ {n:"MINI", ko:"미니", m:[]},
+ {n:"Land Rover", ko:"랜드로버", m:[["Range Rover","레인지로버"],["Range Rover Sport","레인지로버 스포츠"],["Evoque","레인지로버 이보크"],["Discovery","디스커버리"],["Defender","디펜더"]]},
+ {n:"Jeep", ko:"지프", m:[["Wrangler","랭글러"],["Grand Cherokee","그랜드 체로키"],["Compass","컴패스"]]},
+ {n:"Ford", ko:"포드", m:[["Explorer","익스플로러"],["Mustang","머스탱"]]},
+ {n:"Lincoln", ko:"링컨", m:[]}, {n:"Cadillac", ko:"캐딜락", m:[]}, {n:"Peugeot", ko:"푸조", m:[]},
+ {n:"Maserati", ko:"마세라티", m:[]}, {n:"Jaguar", ko:"재규어", m:[]}, {n:"Polestar", ko:"폴스타", m:[]}, {n:"Infiniti", ko:"인피니티", m:[]}
+];
+const EV = [
+ {n:"Hyundai", ko:"현대", m:[["Ioniq 5","아이오닉 5"],["Ioniq 6","아이오닉 6"],["Ioniq","아이오닉"],["Kona","코나"],["Casper","캐스퍼"],["Porter","포터"]]},
+ {n:"Kia", ko:"기아", m:[["EV6","EV6"],["EV9","EV9"],["EV3","EV3"],["Niro","니로"],["Ray","레이"],["Soul","쏘울"],["Bongo","봉고"]]},
+ {n:"Genesis", ko:"제네시스", m:[["GV60","GV60"],["GV70","GV70"],["G80","G80"]]},
+ {n:"Tesla", ko:"테슬라", m:[["Model 3","모델 3"],["Model Y","모델 Y"],["Model S","모델 S"],["Model X","모델 X"]]},
+ {n:"Chevrolet", ko:"쉐보레(GM대우)", m:[["Bolt","볼트"]]},
+ {n:"KG Mobility", ko:"KG모빌리티(쌍용)", m:[["Torres","토레스"]]},
+ {n:"Mercedes-Benz", ko:"벤츠", m:[["EQA","EQA"],["EQB","EQB"],["EQC","EQC"],["EQE","EQE"],["EQS","EQS"]]},
+ {n:"BMW", ko:"BMW", m:[["i3","i3"],["i4","i4"],["i5","i5"],["i7","i7"],["iX","iX"],["iX3","iX3"]]},
+ {n:"Audi", ko:"아우디", m:[["e-tron","e-트론"],["Q4 e-tron","Q4 e-트론"],["e-tron GT","e-트론 GT"]]},
+ {n:"Porsche", ko:"포르쉐", m:[["Taycan","타이칸"]]},
+ {n:"Polestar", ko:"폴스타", m:[["Polestar 2","폴스타 2"]]},
+ {n:"Volvo", ko:"볼보", m:[["XC40","XC40"],["C40","C40"]]},
+ {n:"Nissan", ko:"닛산", m:[["Leaf","리프"]]}
+];
+const FUEL = {gasoline: ["Benzin", "Бензин", "Gasoline", "가솔린"], diesel: ["Dizel", "Дизель", "Diesel", "디젤"], lpg: ["Gaz (LPG)", "Газ (LPG)", "LPG", "LPG"], hybrid: ["Gibrid", "Гибрид", "Hybrid", "하이브리드"],
+  phev: ["Plug-in gibrid", "Плагин-гибрид", "Plug-in hybrid", "플러그인 하이브리드"], electric: ["Elektro", "Электро", "Electric", "전기"], hydrogen: ["Vodorod", "Водород", "Hydrogen", "수소"]};
+const TRANS = {auto: ["Avtomat", "Автомат", "Automatic", "오토"], manual: ["Mexanika", "Механика", "Manual", "수동"], cvt: ["Variator (CVT)", "Вариатор (CVT)", "CVT", "CVT"], dct: ["Robot (DCT)", "Робот (DCT)", "DCT", "DCT"]};
+const COLOR = {white: ["Oq", "Белый", "White", "흰색"], pearl: ["Marvarid", "Жемчужный", "Pearl", "진주색"], black: ["Qora", "Чёрный", "Black", "검정"], gray: ["Kulrang", "Серый", "Gray", "회색"],
+  silver: ["Kumush", "Серебристый", "Silver", "은색"], blue: ["Ko'k", "Синий", "Blue", "파랑"], red: ["Qizil", "Красный", "Red", "빨강"], brown: ["Jigarrang", "Коричневый", "Brown", "갈색"],
+  green: ["Yashil", "Зелёный", "Green", "초록"], beige: ["Bej", "Бежевый", "Beige", "베이지"], gold: ["Tilla rang", "Золотистый", "Gold", "금색"], orange: ["To'q sariq", "Оранжевый", "Orange", "주황"],
+  yellow: ["Sariq", "Жёлтый", "Yellow", "노랑"], purple: ["Binafsha", "Фиолетовый", "Purple", "보라"], pink: ["Pushti", "Розовый", "Pink", "분홍"]};
+
+
+const CAPS = [100, 200, 300, 500, 1000, 1500];   // 만원
+const SORTS = [["ModifiedDate", "sortNew"], ["PriceAsc", "sortPrice"], ["MileageAsc", "sortKm"], ["Year", "sortYear"]];
+const SUV = [["Santa Fe","싼타페"],["Tucson","투싼"],["Palisade","팰리세이드"],["Kona","코나"],["Sportage","스포티지"],["Sorento","쏘렌토"],["Seltos","셀토스"],["Mohave","모하비"],["Niro","니로"],["Torres","토레스"],["Rexton","렉스턴"],["GV70","GV70"],["GV80","GV80"],["XC60","XC60"],["XC90","XC90"],["Q5","Q5"],["Q7","Q7"],["X3","X3"],["X5","X5"],["GLC","GLC-클래스"],["GLE","GLE-클래스"],["Tiguan","티구안"],["RAV4","RAV4"]];
+const KEI = [["Morning","모닝"],["Ray","레이"],["Spark","스파크"],["Casper","캐스퍼"]];
+const VAN = [["Porter","포터"],["Bongo","봉고"],["Starex","스타렉스"],["Staria","스타리아"],["Carnival","카니발"]];
+const LUX = ["벤츠","BMW","아우디","포르쉐","랜드로버","렉서스","마세라티","재규어","제네시스","볼보"];
+const LUXN = ["Mercedes-Benz","BMW","Audi","Porsche","Land Rover","Lexus","Maserati","Jaguar","Genesis","Volvo"];
+
+const T = {
+  uz: {title: "AUTO KOREA HUB", search: "Model yozing (masalan: Sonata, K5)", feed: "Hozir e'tiborga loyiq", other: "Boshqa mashinalar ↻",
+       back: "Orqaga", favs: "Tanlanganlar", favEmpty: "Hali hech narsa tanlanmagan. ♡ bosing.", empty: "Mashina topilmadi", loading: "Yuklanmoqda…",
+       retry: "Qayta urinish",
+       seller: "Sotuvchi", dealerT: "Diler (Encar)", callT: "📞 Qo'ng'iroq", contactT: "Sotuvchi bilan bog'lanish", writeT: "💬 Sotuvchiga yozish", openEnc: "Encar'da ochish", dealerNote: "Aloqa ma'lumoti Encar e'lonida — sotuvchi bilan o'zingiz gaplashasiz.", 
+       sent: "✅ So'rov yuborildi! Menejer tez orada bog'lanadi. Telefon raqamingizni botga yuboring.", toBot: "Botga o'tish", sending: "Yuborilmoqda…",  encErr: "Encar bilan bog'lanib bo'lmadi. Birozdan keyin urinib ko'ring.",
+       kr: "Koreya", imp: "Import", brands: "Brendlar", all: "Hammasi", sortNew: "Yangi", sortPrice: "Arzon", sortKm: "Probeg kam", sortYear: "Yil",
+       cap: "gacha", capAll: "Chegarasiz", lead: "📩 So'rov qoldirish", nokm: "probeg noma'lum",
+       pechaHint: "🔧 Eksport uchun eng arzon mashinalar (Encar, eng arzoni birinchi). Pastda — o'zimiz qo'shgan pachoq mashinalar.",
+       ownT: "Bizning mashinalar", ownPecha: "🔴 Bizning pachoq mashinalar", encT: "Encar", cnt: n => n + " ta mashina",
+       mgrRole: "Eksport menejeri", mgrTxt: "Savollar bo'lsa yozing — javob beraman", year: "Yil", km: "Probeg", fuel: "Yoqilg'i",
+       trans: "Uzatma", color: "Rang", cc: "Dvigatel", typ: "Holati", t_butun: "Butun", t_yengil: "Yengil shikast", t_pachoq: "Pachoq",
+       reqMsg: (id, t, y) => "Salom! Shu mashina qiziq: Encar #" + id + " " + t + " " + y,
+       c: {kr: "Koreya brendlari", imp: "Import brendlar", suv: "SUV", kei: "Kichik (kei)", ev: "Elektro", lux: "Premium", van: "Yuk / Van", pecha: "Pecha", p3: "₩3M gacha", p5: "₩5M gacha", p10: "₩10M gacha", own: "Bizning"}},
+  ru: {title: "AUTO KOREA HUB", search: "Введите модель (например: Sonata, K5)", feed: "Сейчас стоит внимания", other: "Другие авто ↻",
+       back: "Назад", favs: "Избранное", favEmpty: "Пока ничего нет. Нажмите ♡.", empty: "Автомобили не найдены", loading: "Загрузка…",
+       retry: "Повторить",
+       seller: "Продавец", dealerT: "Дилер (Encar)", callT: "📞 Позвонить", contactT: "Связаться с продавцом", writeT: "💬 Написать продавцу", openEnc: "Открыть в Encar", dealerNote: "Контакты — в объявлении Encar, общаетесь с продавцом напрямую.", 
+       sent: "✅ Заявка отправлена! Менеджер скоро свяжется. Отправьте номер телефона боту.", toBot: "Перейти в бот", sending: "Отправка…",  encErr: "Не удалось связаться с Encar. Попробуйте позже.",
+       kr: "Корея", imp: "Импорт", brands: "Бренды", all: "Все", sortNew: "Новые", sortPrice: "Дешёвые", sortKm: "Малый пробег", sortYear: "Год",
+       cap: "до", capAll: "Без лимита", lead: "📩 Оставить заявку", nokm: "пробег неизвестен",
+       pechaHint: "🔧 Самые дешёвые авто на экспорт (Encar, сначала дешёвые). Ниже — наши битые авто.",
+       ownT: "Наши авто", ownPecha: "🔴 Наши битые авто", encT: "Encar", cnt: n => n + " авто",
+       mgrRole: "Менеджер по экспорту", mgrTxt: "Есть вопросы — пишите", year: "Год", km: "Пробег", fuel: "Топливо",
+       trans: "КПП", color: "Цвет", cc: "Двигатель", typ: "Состояние", t_butun: "Целая", t_yengil: "Лёгкое повреждение", t_pachoq: "Битая",
+       reqMsg: (id, t, y) => "Здравствуйте! Интересует это авто: Encar #" + id + " " + t + " " + y,
+       c: {kr: "Корейские бренды", imp: "Импорт бренды", suv: "SUV", kei: "Малые (kei)", ev: "Электро", lux: "Премиум", van: "Грузовые / Van", pecha: "Печа", p3: "до ₩3M", p5: "до ₩5M", p10: "до ₩10M", own: "Наши"}},
+  en: {title: "AUTO KOREA HUB", search: "Type a model (e.g. Sonata, K5)", feed: "Worth a look right now", other: "More cars ↻",
+       back: "Back", favs: "Favorites", favEmpty: "Nothing here yet. Tap ♡.", empty: "No cars found", loading: "Loading…",
+       retry: "Try again",
+       seller: "Seller", dealerT: "Dealer (Encar)", callT: "📞 Call", contactT: "Contact the seller", writeT: "💬 Message seller", openEnc: "Open on Encar", dealerNote: "Contact details are in the Encar listing — you talk to the seller directly.", 
+       sent: "✅ Inquiry sent! The manager will contact you soon. Send your phone number to the bot.", toBot: "Open bot", sending: "Sending…",  encErr: "Could not reach Encar. Please try again later.",
+       kr: "Korean", imp: "Imported", brands: "Brands", all: "All", sortNew: "Newest", sortPrice: "Cheapest", sortKm: "Low mileage", sortYear: "Year",
+       cap: "or less", capAll: "No limit", lead: "📩 Send inquiry", nokm: "mileage unknown",
+       pechaHint: "🔧 Cheapest cars for export (Encar, cheapest first). Below — our own damaged cars.",
+       ownT: "Our cars", ownPecha: "🔴 Our damaged cars", encT: "Encar", cnt: n => n + " cars",
+       mgrRole: "Export manager", mgrTxt: "Write with any question", year: "Year", km: "Mileage", fuel: "Fuel",
+       trans: "Transmission", color: "Color", cc: "Engine", typ: "Condition", t_butun: "Intact", t_yengil: "Light damage", t_pachoq: "Damaged",
+       reqMsg: (id, t, y) => "Hello! I'm interested in this car: Encar #" + id + " " + t + " " + y,
+       c: {kr: "Korean brands", imp: "Imported brands", suv: "SUV", kei: "Small (kei)", ev: "Electric", lux: "Premium", van: "Van / Truck", pecha: "Pecha", p3: "Up to ₩3M", p5: "Up to ₩5M", p10: "Up to ₩10M", own: "Ours"}},
+  ko: {title: "AUTO KOREA HUB", search: "모델명을 입력하세요 (예: 쏘나타, K5)", feed: "지금 주목할 만한 차량", other: "다른 차량 ↻",
+       back: "뒤로", favs: "관심목록", favEmpty: "아직 없습니다. ♡를 누르세요.", empty: "차량이 없습니다", loading: "불러오는 중…",
+       retry: "다시 시도",
+       seller: "판매자", dealerT: "딜러 (엔카)", callT: "📞 전화", contactT: "판매자에게 문의", writeT: "💬 판매자에게 문의", openEnc: "엔카에서 열기", dealerNote: "연락처는 엔카 매물 페이지에 있습니다. 판매자와 직접 상담하세요.", 
+       sent: "✅ 문의가 전송되었습니다! 담당자가 곧 연락드립니다. 봇에 전화번호를 보내주세요.", toBot: "봇으로 이동", sending: "전송 중…",  encErr: "엔카에 연결할 수 없습니다. 잠시 후 다시 시도하세요.",
+       kr: "국산", imp: "수입", brands: "브랜드", all: "전체", sortNew: "최신순", sortPrice: "낮은가격", sortKm: "주행짧은순", sortYear: "연식",
+       cap: "이하", capAll: "제한없음", lead: "📩 문의하기", nokm: "주행거리 미상",
+       pechaHint: "🔧 수출용 최저가 차량 (엔카, 저렴한 순). 아래는 자체 보유 사고차입니다.",
+       ownT: "자체 보유 차량", ownPecha: "🔴 자체 사고차", encT: "엔카", cnt: n => n + "대",
+       mgrRole: "수출 담당자", mgrTxt: "궁금한 점을 문의하세요", year: "연식", km: "주행거리", fuel: "연료",
+       trans: "변속기", color: "색상", cc: "배기량", typ: "상태", t_butun: "무사고", t_yengil: "경미한 손상", t_pachoq: "사고차",
+       reqMsg: (id, t, y) => "안녕하세요! 이 차량에 관심 있습니다: 엔카 #" + id + " " + t + " " + y,
+       c: {kr: "국산 브랜드", imp: "수입 브랜드", suv: "SUV", kei: "경차", ev: "전기차", lux: "프리미엄", van: "화물/밴", pecha: "폐차급", p3: "300만원 이하", p5: "500만원 이하", p10: "1000만원 이하", own: "자체 차량"}}
+};
+const X = {
+  uz: {util: "Utilizatsiya yig'imi", clr: "Rasmiylashtirish", old7: "⚠️ 7 yoshdan katta mashinani olib kirish cheklangan bo'lishi mumkin — menejerdan so'rang.", evq: "Elektromobil uchun stavka aniq emas — taxminiy.", young: "3 yoshgacha: eng kam stavka (€/cc) hisobga olinmagan, haqiqiy summa yuqoriroq bo'lishi mumkin.", kzn: "Qozog'iston: 2026-09-28 dan yangi qoidalar (yiliga 1 ta, 5 yoshgacha). Utilizatsiya taxminiy.", kgn: "Qirg'iziston: stavkalar oraliq bo'yicha, taxminiy.", tjn: "Tojikiston: aniq ma'lumot topilmadi, taxminiy foiz.", nocc: "Dvigatel hajmi ma'lum emas — bojxona past hisoblangan.", trust: "Ishonch", calc: "🧮 Yetib kelgan narx (taxminiy)", car: "Mashina", fees: "Koreyadagi xarajatlar", comm: "Xizmat haqi", frt: "Dengiz yo'li", duty: "Bojxona", tot: "Jami taxminan",
+       cnote: "Taxminiy hisob: aniq narx menejer bilan kelishiladi. Kurs va bojxona o'zgarishi mumkin.", cd: {uz: "🇺🇿 O'zbekiston", kz: "🇰🇿 Qozog'iston", kg: "🇰🇬 Qirg'iziston", tj: "🇹🇯 Tojikiston", ru: "🇷🇺 Rossiya"},
+       insp: "🔍 Tekshiruv hisoboti", noinsp: "Tekshiruv ma'lumoti topilmadi — Encar'da ko'ring.", acc: "Avariya tarixi", yes: "Bor", no: "Yo'q", simple: "Oddiy ta'mir", panels: "Panellar holati",
+       seiz: "Garov / xatlov", sc: {X: "Almashtirilgan", W: "Kuzov ta'mir/payvand", C: "Zang", A: "Chizilgan", U: "Ezilgan", T: "Shikast"}, ins_open: "Encar'da to'liq hisobot",
+       tt: "Ishonch bo'limi", dlv: "Yetkazilgan", sold: "Sotilgan", rev: "Fikr", revs: "Haqiqiy mijozlar fikri", sd: "Sotilgan mashinalar", norev: "Hozircha fikrlar yo'q. Fikrlar faqat yetkazib berilgan buyurtmalardan keyin, tekshirilib e'lon qilinadi."},
+  ru: {util: "Утильсбор", clr: "Оформление", old7: "⚠️ Ввоз авто старше 7 лет может быть ограничен — уточните у менеджера.", evq: "Ставка для электромобилей ориентировочная.", young: "До 3 лет: минимум €/см³ не учтён, реальная сумма может быть выше.", kzn: "Казахстан: новые правила с 28.09.2026 (1 авто в год, до 5 лет). Утильсбор ориентировочно.", kgn: "Кыргызстан: ставки по диапазонам, ориентировочно.", tjn: "Таджикистан: точных данных нет, ориентировочный процент.", nocc: "Объём двигателя неизвестен — пошлина занижена.", trust: "Доверие", calc: "🧮 Цена с доставкой (ориентир.)", car: "Авто", fees: "Расходы в Корее", comm: "Услуги", frt: "Морская доставка", duty: "Таможня", tot: "Итого примерно",
+       cnote: "Ориентировочный расчёт: точная цена согласуется с менеджером. Курс и пошлины могут меняться.", cd: {uz: "🇺🇿 Узбекистан", kz: "🇰🇿 Казахстан", kg: "🇰🇬 Кыргызстан", tj: "🇹🇯 Таджикистан", ru: "🇷🇺 Россия"},
+       insp: "🔍 Отчёт об осмотре", noinsp: "Данных осмотра нет — смотрите в Encar.", acc: "История ДТП", yes: "Есть", no: "Нет", simple: "Простой ремонт", panels: "Состояние панелей",
+       seiz: "Залог / арест", sc: {X: "Заменена", W: "Ремонт/сварка", C: "Коррозия", A: "Царапина", U: "Вмятина", T: "Повреждение"}, ins_open: "Полный отчёт в Encar",
+       tt: "Раздел доверия", dlv: "Доставлено", sold: "Продано", rev: "Отзывы", revs: "Отзывы реальных клиентов", sd: "Проданные авто", norev: "Отзывов пока нет. Они публикуются только после доставки заказа и проверки."},
+  en: {util: "Recycling fee", clr: "Clearance fee", old7: "⚠️ Importing cars older than 7 years may be restricted — ask the manager.", evq: "EV rate is approximate.", young: "Under 3 years: the €/cc minimum is not included, the real amount may be higher.", kzn: "Kazakhstan: new rules from 2026-09-28 (1 car/year, up to 5 years). Recycling fee approximate.", kgn: "Kyrgyzstan: rate bands, approximate.", tjn: "Tajikistan: no exact data found, approximate percent.", nocc: "Engine size unknown — duty is understated.", trust: "Trust", calc: "🧮 Delivered price (estimate)", car: "Car", fees: "Korea fees", comm: "Service fee", frt: "Sea freight", duty: "Customs", tot: "Estimated total",
+       cnote: "Estimate only: the exact price is agreed with the manager. Rates and duties may change.", cd: {uz: "🇺🇿 Uzbekistan", kz: "🇰🇿 Kazakhstan", kg: "🇰🇬 Kyrgyzstan", tj: "🇹🇯 Tajikistan", ru: "🇷🇺 Russia"},
+       insp: "🔍 Inspection report", noinsp: "No inspection data — check on Encar.", acc: "Accident history", yes: "Yes", no: "None", simple: "Minor repair", panels: "Panel condition",
+       seiz: "Lien / seizure", sc: {X: "Replaced", W: "Sheet-metal/weld", C: "Corrosion", A: "Scratch", U: "Dent", T: "Damage"}, ins_open: "Full report on Encar",
+       tt: "Trust", dlv: "Delivered", sold: "Sold", rev: "Reviews", revs: "Real customer reviews", sd: "Sold cars", norev: "No reviews yet. Reviews are published only after a delivered order and moderation."},
+  ko: {util: "폐차부담금", clr: "통관 수수료", old7: "⚠️ 7년 초과 차량은 수입이 제한될 수 있습니다 — 담당자에게 문의하세요.", evq: "전기차 세율은 대략적입니다.", young: "3년 미만: cc당 최소액(€)은 반영되지 않아 실제 금액이 더 높을 수 있습니다.", kzn: "카자흐스탄: 2026-09-28부터 신규 규정(연 1대, 5년 이하). 폐차부담금은 추정.", kgn: "키르기스스탄: 구간별 세율, 대략적.", tjn: "타지키스탄: 정확한 자료 없음, 대략적 비율.", nocc: "배기량 미확인 — 관세가 낮게 계산됨.", trust: "신뢰", calc: "🧮 도착 예상가", car: "차량", fees: "한국 내 비용", comm: "수수료", frt: "해상 운송", duty: "관세", tot: "예상 합계",
+       cnote: "예상 금액이며 정확한 가격은 담당자와 협의합니다. 환율과 관세는 변동될 수 있습니다.", cd: {uz: "🇺🇿 우즈베키스탄", kz: "🇰🇿 카자흐스탄", kg: "🇰🇬 키르기스스탄", tj: "🇹🇯 타지키스탄", ru: "🇷🇺 러시아"},
+       insp: "🔍 성능점검 리포트", noinsp: "점검 정보가 없습니다 — 엔카에서 확인하세요.", acc: "사고 이력", yes: "있음", no: "없음", simple: "단순 수리", panels: "외판 상태",
+       seiz: "압류/저당", sc: {X: "교환", W: "판금/용접", C: "부식", A: "흠집", U: "요철", T: "손상"}, ins_open: "엔카에서 전체 리포트",
+       tt: "신뢰", dlv: "인도 완료", sold: "판매 완료", rev: "후기", revs: "실제 고객 후기", sd: "판매된 차량", norev: "아직 후기가 없습니다. 후기는 인도 완료 주문 후 검수를 거쳐 게시됩니다."}
+};
+function tx() { return X[lang] || X.uz; }
+let COSTS = null, DEST = "uz";
+try { DEST = localStorage.getItem("dest") || "uz"; } catch (e) {}
+let TRUST = null;
+const CATS = [["kr","🇰🇷"],["imp","🌍"],["suv","🚙"],["kei","🚗"],["ev","⚡"],["lux","💎"],["van","🚐"],["pecha","🔧"],["p3","💰"],["p5","💰"],["p10","💰"],["own","⭐"],["trust","🏆"]];
+
+let lang = "uz";
+try { lang = localStorage.getItem("lang") || ""; } catch (e) {}
+if (["uz", "ru", "en", "ko"].indexOf(lang) < 0) {
+  const lc = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.language_code) || navigator.language || "";
+  lang = lc.indexOf("ru") === 0 ? "ru" : lc.indexOf("ko") === 0 ? "ko" : lc.indexOf("en") === 0 ? "en" : "uz";
+}
+let data = {cars: [], bot: "", manager: "", rate: 0};
+let loaded = false, failed = false;
+let meta = {manager: "", bot: ""};
+let stack = [{v: "home"}];
+let favs = {};
+try { favs = JSON.parse(localStorage.getItem("favs") || "{}") || {}; } catch (e) { favs = {}; }
+
+const $ = id => document.getElementById(id);
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined && text !== null) e.textContent = text;
+  return e;
+}
+const li = () => ({uz: 0, ru: 1, en: 2, ko: 3}[lang] || 0);
+const pick = (table, v) => (table[v] ? table[v][li()] : String(v));
+const num = n => Number(n).toLocaleString("en-US");
+const tt = () => T[lang];
+const mgrName = () => meta.manager || data.manager || "MuhammadHamza802";
+const botName = () => meta.bot || data.bot || "";
+function openTg(url) { if (tg && tg.openTelegramLink) tg.openTelegramLink(url); else window.open(url, "_blank"); }
+function saveFavs() { try { localStorage.setItem("favs", JSON.stringify(favs)); } catch (e) {} }
+const fkey = x => (x.kind || "enc") + ":" + x.id;
+function toggleFav(x) {
+  const k = fkey(x);
+  if (favs[k]) delete favs[k];
+  else favs[k] = {kind: x.kind || "enc", id: x.id, title: x.title, year: x.year, km: x.km, fuel: x.fuel, price_krw: x.price_krw, price_usd: x.price_usd, img: x.img || (x.images && x.images[0]) || "", badge: x.badge, type: x.type};
+  saveFavs();
+}
+
+// ───── Navigatsiya ─────
+const cur = () => stack[stack.length - 1];
+function push(v) { cur().sy = window.scrollY; stack.push(v); render(); window.scrollTo(0, 0); }
+function back() { if (stack.length > 1) { stack.pop(); render(); const y = cur().sy || 0; window.scrollTo(0, y); } }
+function pushList(o) {
+  const v = Object.assign({v: "list", sort: "ModifiedDate", enc: {items: [], count: 0, page: 0, busy: false, err: "", done: false, seq: 0}}, o);
+  push(v); encLoad(v, true);
+}
+async function encLoad(v, reset) {
+  const e = v.enc;
+  if (reset) { e.items = []; e.page = 0; e.count = 0; e.err = ""; e.done = false; }
+  const my = ++e.seq;
+  e.busy = true; renderIf(v);
+  const p = new URLSearchParams({page: e.page, sort: v.sort || "ModifiedDate", q: v.q || ""});
+  if (v.mf) p.set("mf", v.mf);
+  if (v.mg) p.set("mg", v.mg);
+  if (v.fuel) p.set("fuel", v.fuel);
+  if (v.pmax) p.set("pmax", v.pmax);
+  try {
+    const r = await fetch("api/encar?" + p.toString(), {cache: "no-store"});
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    const j = await r.json();
+    if (my !== e.seq) return;
+    if (j.error) e.err = j.error; else {
+      e.err = ""; e.count = j.count; e.items = e.items.concat(j.items);
+      meta = {manager: j.manager || meta.manager, bot: j.bot || meta.bot};
+      e.done = !j.items.length || e.items.length >= j.count;
+      e.page++;
+    }
+  } catch (x) { if (my === e.seq) e.err = String(x.message || x); }
+  if (my === e.seq) { e.busy = false; renderIf(v); }
+}
+function renderIf(v) { if (cur() === v || (v === feedV && cur().v === "home")) render(true); }
+
+const feedV = {v: "feed", sort: "ModifiedDate", enc: {items: [], count: 0, page: 0, busy: false, err: "", done: false, seq: 0}};
+
+// ───── Kartalar ─────
+function pcard(x, onopen) {
+  const d = el("div", "pc");
+  const im = el("div", "im");
+  const src = x.img || (x.images && x.images[0]);
+  if (src) {
+    const i = el("img"); i.alt = x.title; i.loading = "lazy"; i.decoding = "async"; i.referrerPolicy = "no-referrer";
+    setImg(i, x.imgd, src, () => { im.textContent = ""; im.append(el("div", "noimg", "🚗")); });
+    im.append(i);
+  } else im.append(el("div", "noimg", "🚗"));
+  if (x.kind === "own" && x.type) im.append(el("span", "tag" + (x.type === "pachoq" ? " bad" : ""), tt()["t_" + x.type] || ""));
+  else if (x.badge && 0) im.append(el("span", "tag", x.badge));
+  const hb = el("button", "hb", favs[fkey(x)] ? "❤️" : "🤍");
+  hb.onclick = e => { e.stopPropagation(); toggleFav(x); hb.textContent = favs[fkey(x)] ? "❤️" : "🤍"; };
+  im.append(hb);
+  d.append(im, el("div", "t", x.title));
+  const m = [x.year, x.km ? num(x.km) + " km" : tt().nokm].filter(Boolean).join(" · ");
+  d.append(el("div", "m", m));
+  if (x.price_usd || x.price_krw) {
+    const p = el("div", "p", "$" + num(x.price_usd || 0));
+    if (x.price_krw) p.append(el("small", "", "₩" + num(x.price_krw)));
+    d.append(p);
+  }
+  d.onclick = () => onopen(x);
+  return d;
+}
+function setImg(i, direct, proxy, fail) {   // avval Encar CDN'dan to'g'ridan-to'g'ri (tez), bo'lmasa bot orqali
+  let tried = false;
+  i.onerror = () => { if (!tried && proxy && i.src.indexOf(proxy) < 0) { tried = true; i.src = proxy; } else if (fail) fail(); };
+  i.src = direct || proxy;
+}
+const openDetail = x => push({v: "detail", item: x});
+function ownItem(c) {
+  return {kind: "own", id: c.id, title: c.title, year: c.year, km: c.km, fuel: c.fuel, trans: c.trans, color: c.color, cc: c.cc, price_krw: c.price_krw,
+          price_usd: c.price_usd, images: c.images || [], img: (c.images || [])[0] || "", type: c.type, note: c.note, manager: c.manager};
+}
+function msg(text, retry) {
+  const m = el("div", "msg", text);
+  if (retry) { const r = el("button", "", tt().retry); r.onclick = retry; m.append(document.createElement("br"), r); }
+  return m;
+}
+function encGrid(parent, v, opener) {
+  const e = v.enc;
+  if (e.err && !e.items.length) { const mm = msg(tt().encErr, () => encLoad(v, true)); mm.append(el("div", "cnt", String(e.err).slice(0, 120))); parent.append(mm); return; }
+  if (!e.items.length) {
+    if (!e.busy) { parent.append(msg(tt().empty)); return; }
+    const g0 = el("div", "grid2");
+    for (let k = 0; k < 6; k++) { const sk = el("div", "pc"); const a = el("div", "im sk"); const b = el("div", "t sk2"); sk.append(a, b); g0.append(sk); }
+    parent.append(g0); return;
+  }
+  const g = el("div", "grid2");
+  e.items.forEach(x => g.append(pcard(x, opener || openDetail)));
+  parent.append(g);
+  if (!e.done) {
+    const b = el("button", "more", e.busy ? tt().loading : tt().other);
+    b.onclick = () => { if (!e.busy) encLoad(v, false); };
+    parent.append(b);
+  }
+}
+function chipRow(items, cur, fn) {
+  const r = el("div", "chips");
+  items.forEach(([k, lab]) => { const b = el("button", "chip" + (String(cur) === String(k) ? " on" : ""), lab); b.onclick = () => fn(k); r.append(b); });
+  return r;
+}
+
+// ───── Ko'rinishlar ─────
+function viewHome(m) {
+  const g = el("div", "cats");
+  CATS.forEach(([k, ic]) => {
+    const b = el("button", "cat" + (k === "pecha" ? " hot" : ""));
+    b.append(el("span", "ic", ic), el("span", "", tt().c[k] || tx().trust));
+    b.onclick = () => catGo(k);
+    g.append(b);
+  });
+  m.append(g, el("div", "sec", tt().feed));
+  if (!feedV.enc.items.length && !feedV.enc.busy && !feedV.enc.err && !feedV.started) { feedV.started = true; encLoad(feedV, true); }
+  encGrid(m, feedV);
+}
+function catGo(k) {
+  const L = lang;
+  if (k === "kr") push({v: "brands", tab: "kr"});
+  else if (k === "imp") push({v: "brands", tab: "imp"});
+  else if (k === "ev") push({v: "brands", tab: "ev"});
+  else if (k === "suv") push({v: "cmodels", title: tt().c.suv, items: SUV.map(a => ({n: a[0], mg: a[1]}))});
+  else if (k === "kei") push({v: "cmodels", title: tt().c.kei, items: KEI.map(a => ({n: a[0], mg: a[1]}))});
+  else if (k === "van") push({v: "cmodels", title: tt().c.van, items: VAN.map(a => ({n: a[0], mg: a[1]}))});
+  else if (k === "lux") push({v: "cmodels", title: tt().c.lux, items: LUX.map((ko, i) => ({n: LUXN[i], mf: ko}))});
+  else if (k === "pecha") pushList({title: tt().c.pecha, pecha: true, sort: "PriceAsc", pmax: 300});
+  else if (k === "p3") pushList({title: tt().c.p3, sort: "PriceAsc", pmax: 300, capfix: true});
+  else if (k === "p5") pushList({title: tt().c.p5, sort: "PriceAsc", pmax: 500, capfix: true});
+  else if (k === "p10") pushList({title: tt().c.p10, sort: "PriceAsc", pmax: 1000, capfix: true});
+  else if (k === "own") push({v: "own", filter: "all"});
+  else if (k === "trust") push({v: "trust"});
+}
+function viewBrands(m, v) {
+  const tabs = el("div", "tabs2");
+  [["kr", tt().kr], ["imp", tt().imp]].forEach(([k, lab]) => {
+    const b = el("button", v.tab === k ? "on" : "", lab);
+    b.onclick = () => { v.tab = k; render(); };
+    tabs.append(b);
+  });
+  if (v.tab === "ev") { m.append(el("div", "ttl", "⚡ " + tt().c.ev)); }
+  else m.append(tabs);
+  const list = v.tab === "ev" ? EV : (v.tab === "imp" ? IMP : DOM);
+  list.forEach(b => {
+    const r = el("button", "row");
+    r.append(el("span", "c", b.n.slice(0, 1).toUpperCase()), el("span", "n", b.n), el("span", "ch", "›"));
+    r.onclick = () => {
+      if (!b.m.length) pushList({title: b.n, mf: b.ko, fuel: v.tab === "ev" ? "전기" : ""});
+      else push({v: "models", brand: b, ev: v.tab === "ev"});
+    };
+    m.append(r);
+  });
+}
+function viewModels(m, v) {
+  m.append(el("div", "ttl", v.brand.n));
+  const all = el("button", "row");
+  all.append(el("span", "c", "★"), el("span", "n", tt().all), el("span", "ch", "›"));
+  const base = {mf: v.brand.ko, fuel: v.ev ? "전기" : ""};
+  all.onclick = () => pushList(Object.assign({title: v.brand.n}, base));
+  m.append(all);
+  v.brand.m.forEach(a => {
+    const r = el("button", "row");
+    r.append(el("span", "c", "›"), el("span", "n", a[0]), el("span", "ch", "›"));
+    r.onclick = () => pushList(Object.assign({title: v.brand.n + " " + a[0], mg: a[1]}, base));
+    m.append(r);
+  });
+}
+function viewCModels(m, v) {
+  m.append(el("div", "ttl", v.title));
+  v.items.forEach(a => {
+    const r = el("button", "row");
+    r.append(el("span", "c", a.n.slice(0, 1).toUpperCase()), el("span", "n", a.n), el("span", "ch", "›"));
+    r.onclick = () => pushList(a.mf ? {title: a.n, mf: a.mf} : {title: a.n, mg: a.mg});
+    m.append(r);
+  });
+}
+function viewList(m, v) {
+  m.append(el("div", "ttl", v.search ? "🔍 " + (v.q || "") : v.title));
+  if (v.enc.items.length) m.append(el("div", "cnt", tt().cnt(v.enc.count)));
+  if (v.pecha) {
+    m.append(el("div", "hint", tt().pechaHint));
+    m.append(chipRow([[0, tt().capAll]].concat(CAPS.map(c => [c, "₩" + (c / 100) + "M " + tt().cap])), v.pmax || 0, c => { v.pmax = c || null; encLoad(v, true); }));
+    const own = data.cars.filter(c => c.type === "pachoq");
+    if (own.length) {
+      m.append(el("div", "sec", tt().ownPecha));
+      const g = el("div", "grid2");
+      own.forEach(c => g.append(pcard(ownItem(c), openDetail)));
+      m.append(g);
+      m.append(el("div", "sec", "🌍 " + tt().encT));
+    }
+  } else {
+    m.append(chipRow(SORTS.map(a => [a[0], tt()[a[1]]]), v.sort, k => { v.sort = k; encLoad(v, true); }));
+  }
+  encGrid(m, v);
+}
+function viewOwn(m, v) {
+  m.append(el("div", "ttl", "⭐ " + tt().ownT));
+  if (failed) { m.append(msg(tt().encErr, () => load())); return; }
+  if (!loaded) { m.append(msg(tt().loading)); return; }
+  const cnt = {all: data.cars.length, butun: 0, yengil: 0, pachoq: 0};
+  data.cars.forEach(c => { if (cnt[c.type] !== undefined) cnt[c.type]++; });
+  m.append(chipRow([["all", tt().all + " " + cnt.all], ["yengil", tt().t_yengil + " " + cnt.yengil], ["pachoq", tt().t_pachoq + " " + cnt.pachoq], ["butun", tt().t_butun + " " + cnt.butun]], v.filter, k => { v.filter = k; render(); }));
+  const s = ($("q").value || "").trim().toLowerCase();
+  const cars = data.cars.filter(c => (v.filter === "all" || c.type === v.filter) && (!s || (c.title + " " + c.year + " " + (c.note || "")).toLowerCase().indexOf(s) >= 0));
+  if (!cars.length) { m.append(msg(tt().empty)); return; }
+  const g = el("div", "grid2");
+  cars.forEach(c => g.append(pcard(ownItem(c), openDetail)));
+  m.append(g);
+}
+function viewFavs(m) {
+  m.append(el("div", "ttl", "♡ " + tt().favs));
+  const arr = Object.keys(favs).map(k => favs[k]);
+  if (!arr.length) { m.append(msg(tt().favEmpty)); return; }
+  const g = el("div", "grid2");
+  arr.forEach(x => {
+    if (x.kind === "own") { const c = data.cars.find(c => c.id === x.id); if (c) x = ownItem(c); else x = Object.assign({}, x, {images: x.img ? [x.img] : []}); }
+    g.append(pcard(x, openDetail));
+  });
+  m.append(g);
+}
+function spec(label, val) { const d = el("div"); d.append(el("small", "", label), el("b", "", val)); return d; }
+function viewDetail(m, v) {
+  const x = v.item;
+  const imgs = (v.imgs && v.imgs.length) ? v.imgs : (x.images && x.images.length ? x.images : (x.img ? [x.img] : []));
+  const imgsD = (v.imgsD && v.imgsD.length) ? v.imgsD : (x.imgd ? [x.imgd] : []);
+  const gal = el("div", "gal");
+  const gs = el("div", "gs");
+  if (imgs.length) imgs.forEach((s, i) => {
+    const sl = el("div", "sl"); const im = el("img"); im.alt = x.title; im.referrerPolicy = "no-referrer"; if (i) im.loading = "lazy";
+    setImg(im, imgsD[i], s, () => { sl.textContent = ""; sl.append(el("div", "noimg", "🚗")); });
+    sl.append(im); gs.append(sl);
+  }); else { const sl = el("div", "sl"); sl.append(el("div", "noimg", "🚗")); gs.append(sl); }
+  const gc = el("span", "gc", "1/" + Math.max(1, imgs.length));
+  gs.onscroll = () => { const i = Math.round(gs.scrollLeft / (gs.clientWidth || 1)); gc.textContent = (i + 1) + "/" + Math.max(1, imgs.length); };
+  gal.append(gs, gc);
+  m.append(gal, el("div", "dt", x.title));
+  const meta1 = [x.year, x.km ? num(x.km) + " km" : "", x.fuel ? pick(FUEL, x.fuel) : "", x.trans ? pick(TRANS, x.trans) : ""].filter(Boolean).join(" · ");
+  m.append(el("div", "dm", meta1));
+  if (x.badge) m.append(el("div", "dm", x.badge));
+  const sp = el("div", "specs");
+  if (x.year) sp.append(spec(tt().year, String(x.year)));
+  sp.append(spec(tt().km, x.km ? num(x.km) + " km" : tt().nokm));
+  if (x.fuel) sp.append(spec(tt().fuel, pick(FUEL, x.fuel)));
+  if (x.trans) sp.append(spec(tt().trans, pick(TRANS, x.trans)));
+  if (x.color) sp.append(spec(tt().color, pick(COLOR, x.color)));
+  if (x.cc) sp.append(spec(tt().cc, (x.cc / 1000).toFixed(1) + "L"));
+  if (x.kind === "own" && x.type) sp.append(spec(tt().typ, tt()["t_" + x.type] || ""));
+  if (sp.children.length % 2) sp.append(el("div"));
+  m.append(sp);
+  if (x.note) m.append(el("div", "dm", x.note));
+  if (x.kind !== "own" || x.price_usd) { const cb = costBlock(x); if (cb) m.append(cb); }
+  if (x.kind !== "own") m.append(inspBlock(v));
+  const sc = el("div", "mgr");
+  const own = x.kind === "own";
+  const dl = x.dealer || {};
+  const sname = own ? "@" + (x.manager || mgrName()) : (dl.name || tt().dealerT);
+  sc.append(el("div", "c", (own ? (x.manager || "S") : (dl.name || "E")).replace(/^@/, "").slice(0, 1).toUpperCase()));
+  const si = el("div"); si.append(el("b", "", sname));
+  si.append(el("span", "", tt().seller + (!own && dl.address ? " · " + dl.address : "")));
+  if (!own && dl.phone) { const a1 = el("a", "", dl.phone); a1.href = "tel:" + dl.phone.replace(/[^0-9+]/g, ""); a1.style.cssText = "display:block;color:#0a8f6b;font-weight:700;margin-top:2px;text-decoration:none"; si.append(a1); }
+  sc.append(si);
+  m.append(sc);
+  if (!own) m.append(el("div", "dm", tt().dealerNote));
+  const sp2 = el("div"); sp2.style.height = "80px"; m.append(sp2);
+}
+// Bojxona formulalari (2026 manbalar, TAXMINIY). Natija: {rows:[[nom, usd]], tot, note}
+const EAEU35 = [[1000,1.5],[1500,1.7],[1800,2.5],[2300,2.7],[3000,3.0],[99999,3.6]];
+const EAEU5P = [[1000,3.0],[1500,3.2],[1800,3.5],[2300,4.8],[3000,5.0],[99999,5.7]];
+function band(t, cc) { for (const r of t) if (cc <= r[0]) return r[1]; return t[t.length - 1][1]; }
+function calcDuty(code, x, C) {
+  const P = x.price_usd, cc = x.cc || 0, ev = /전기|electric|ev/i.test(x.fuel || "") || (x.fuel === "전기");
+  const yr = x.year ? Math.floor(Number(x.year)) : 0; const age = yr ? (new Date().getFullYear() - yr) : 4;
+  const R = C.rates, rows = [], eur = R.eur;
+  let note = "";
+  if (code === "uz") {
+    const brv = R.brv / R.uzs;
+    const util = ev ? 30 : (cc <= 1000 ? 30 : cc <= 2000 ? 120 : cc <= 3000 ? 180 : cc <= 3500 ? 240 : 300);
+    const duty = ev ? 0 : P * (age > 7 ? 0.40 : 0.15) + cc * 0.4;
+    const vat = (P + duty) * 0.12;
+    rows.push([tx().duty, duty], ["QQS 12%", vat], [tx().util + " (" + util + " BRV)", util * brv], [tx().clr, P * 0.01]);
+    if (age > 7) note = tx().old7;
+  } else if (code === "ru") {
+    let duty, u = 0;
+    if (ev) { duty = P * 0.15; note = tx().evq; }
+    else if (age < 3) { duty = P * 0.48; note = tx().young; }
+    else duty = cc * band(age <= 5 ? EAEU35 : EAEU5P, cc) * eur;
+    u = (age < 3 ? 3400 : 5200) / R.rub;
+    rows.push([tx().duty, duty], [tx().util, u]);
+  } else if (code === "kz") {
+    let duty;
+    if (ev) duty = P * 0.15 + P * 0.16 * 1.15;
+    else if (age < 3) duty = Math.max(P * 0.48, cc * 3.5 * eur);
+    else duty = cc * band(age <= 5 ? EAEU35 : EAEU5P, cc) * eur;
+    rows.push([tx().duty + (ev ? " + QQS" : ""), duty]);
+    if (!ev) rows.push([tx().util, 757000 / R.kzt]);
+    note = tx().kzn;
+  } else if (code === "kg") {
+    let duty;
+    if (ev) duty = 0;
+    else if (age <= 7) duty = Math.max(P * 0.20, cc * 0.5 * eur);
+    else duty = cc * 2.0 * eur;
+    const vat = (P + duty) * 0.12;
+    rows.push([tx().duty, duty], ["QQS 12%", vat], [tx().clr, P * 0.004]);
+    note = tx().kgn;
+  } else {
+    rows.push([tx().duty + " (" + C.dest[code].duty + "%)", P * C.dest[code].duty / 100]);
+    note = tx().tjn;
+  }
+  return {rows: rows.map(r => [r[0], Math.round(r[1])]), note};
+}
+function costBlock(x) {
+  const b = el("div", "blk");
+  const price = x.price_usd || 0;
+  if (!price || !COSTS) return null;
+  b.append(el("h3", "", tx().calc));
+  const ch = el("div", "chips");
+  Object.keys(COSTS.dest).forEach(k => {
+    const c = el("button", DEST === k ? "on" : "", tx().cd[k] || k);
+    c.onclick = () => { DEST = k; try { localStorage.setItem("dest", k); } catch (e) {} render(true); };
+    ch.append(c);
+  });
+  b.append(ch);
+  const d = COSTS.dest[DEST] || COSTS.dest.uz;
+  const cd = calcDuty(DEST, x, COSTS);
+  const tax = cd.rows.reduce((a, r) => a + r[1], 0);
+  const tot = price + COSTS.fees + COSTS.commission + d.freight + tax;
+  const row = (a, v, cls) => { const r = el("div", "crow" + (cls ? " " + cls : "")); r.append(el("span", "", a), el("span", "", v)); return r; };
+  b.append(row(tx().car, "$" + num(price)), row(tx().fees, "$" + num(COSTS.fees)), row(tx().comm, "$" + num(COSTS.commission)), row(tx().frt, "$" + num(d.freight)));
+  cd.rows.forEach(r => b.append(row(r[0], "$" + num(r[1]))));
+  b.append(row(tx().tot, "≈ $" + num(tot), "t"));
+  if (!x.cc) b.append(el("div", "small", tx().nocc));
+  if (cd.note) b.append(el("div", "small", cd.note));
+  b.append(el("div", "small", tx().cnote));
+  return b;
+}
+function inspBlock(v) {
+  const x = v.item;
+  const b = el("div", "blk");
+  b.append(el("h3", "", tx().insp));
+  const r = v.insp;
+  if (!r) { b.append(el("div", "small", v.inspDone ? tx().noinsp : tt().loading)); return b; }
+  const i = r.insp;
+  const row = (a, val, cls) => { const d = el("div", "crow"); d.append(el("span", "", a), el("span", cls || "", val)); return d; };
+  if (i) {
+    if (i.accident !== null && i.accident !== undefined) b.append(row(tx().acc, i.accident ? tx().yes : tx().no, i.accident ? "bad" : "ok"));
+    if (i.simple !== null && i.simple !== undefined) b.append(row(tx().simple, i.simple ? tx().yes : tx().no, i.simple ? "bad" : "ok"));
+    if (i.panels && i.panels.length) {
+      b.append(el("div", "small", tx().panels));
+      i.panels.forEach(p => { const d = el("div", "pn"); d.append(el("span", "", p.n), el("span", "bad", p.s.map(c => tx().sc[c] || c).join(", "))); b.append(d); });
+    } else if (i.accident === false) b.append(el("div", "small ok", "✓ " + tx().no));
+  }
+  const c = r.cond;
+  if (c && (c.seizing || c.pledge)) b.append(row(tx().seiz, (c.seizing || 0) + " / " + (c.pledge || 0), (c.seizing || c.pledge) ? "bad" : "ok"));
+  if (!i && !c) b.append(el("div", "small", tx().noinsp));
+  const a = el("a", "small", tx().ins_open); a.href = r.url || "#"; a.style.cssText = "display:block;color:var(--or);font-weight:700;margin-top:8px";
+  a.onclick = e => { e.preventDefault(); const u = r.url; if (tg && tg.openLink) tg.openLink(u); else window.open(u, "_blank"); };
+  b.append(a);
+  return b;
+}
+function viewTrust(m) {
+  m.append(el("div", "ttl", "🏆 " + tx().tt));
+  if (!TRUST) { m.append(el("div", "small", tt().loading)); return; }
+  const st = el("div", "stats");
+  [[TRUST.delivered, tx().dlv], [TRUST.sold_n, tx().sold], [TRUST.avg ? TRUST.avg + "★" : "—", tx().rev]].forEach(a => { const d = el("div"); d.append(el("b", "", String(a[0])), a[1]); st.append(d); });
+  m.append(st);
+  if (TRUST.sold && TRUST.sold.length) {
+    m.append(el("div", "sec", tx().sd));
+    const g = el("div", "sg");
+    TRUST.sold.forEach(c => { const it = el("div", "it"); if (c.img) { const im = el("img"); im.src = c.img; im.alt = c.title; im.loading = "lazy"; it.append(im); } it.append(el("div", "", c.title + (c.year ? " · " + c.year : ""))); g.append(it); });
+    m.append(g);
+  }
+  m.append(el("div", "sec", tx().revs));
+  if (!TRUST.reviews.length) m.append(el("div", "small", tx().norev));
+  TRUST.reviews.forEach(r => {
+    const d = el("div", "rv"); d.append(el("b", "", r.name), el("span", "st", "★".repeat(r.rating) + "☆".repeat(5 - r.rating)));
+    if (r.car) d.append(el("div", "small", r.car));
+    if (r.text) d.append(el("div", "", r.text));
+    m.append(d);
+  });
+}
+async function trustLoad() {
+  try { const r = await fetch("api/trust", {cache: "no-store"}); TRUST = await r.json(); } catch (e) { TRUST = {delivered: 0, sold_n: 0, avg: null, sold: [], reviews: []}; }
+  if (cur().v === "trust") render(true);
+}
+async function costsLoad() {
+  if (COSTS) return;
+  try { const r = await fetch("api/costs", {cache: "no-store"}); COSTS = await r.json(); if (cur().v === "detail") render(true); } catch (e) {}
+}
+async function inspLoad(v) {
+  const x = v.item;
+  if (x.kind === "own" || v.inspStarted) return;
+  v.inspStarted = true;
+  try { const r = await fetch("api/encar_insp?id=" + encodeURIComponent(x.id), {cache: "no-store"}); v.insp = await r.json(); } catch (e) {}
+  v.inspDone = true;
+  if (cur() === v) render(true);
+}
+function barFor(x) {
+  const b = el("div", "bar");
+  const hv = el("button", "hv", favs[fkey(x)] ? "❤️" : "🤍");
+  hv.onclick = () => { toggleFav(x); hv.textContent = favs[fkey(x)] ? "❤️" : "🤍"; };
+  const pr = el("div", "pr");
+  pr.append(el("b", "", x.price_usd ? "$" + num(x.price_usd) : "—"), el("small", "", x.price_krw ? "₩" + num(x.price_krw) : ""));
+  const own = x.kind === "own";
+  const dl = x.dealer || {};
+  const encUrl = x.url || ("https://fem.encar.com/cars/detail/" + x.id);
+  let cta, ch;
+  if (own) {
+    cta = el("button", "cta", tt().lead);
+    cta.onclick = () => sendLead(x, cta);
+    ch = el("button", "cta2", "💬");
+    ch.onclick = () => openTg("https://t.me/" + (x.manager && x.manager.toLowerCase().slice(-3) !== "bot" ? x.manager : "MuhammadHamza802"));
+  } else {
+    cta = el("button", "cta", dl.phone ? tt().callT : tt().openEnc);
+    cta.onclick = () => {
+      if (dl.phone) { window.location.href = "tel:" + dl.phone.replace(/[^0-9+]/g, ""); }
+      else if (tg && tg.openLink) tg.openLink(encUrl); else window.open(encUrl, "_blank");
+    };
+    ch = el("button", "cta2", "🔗");
+    ch.onclick = () => { if (tg && tg.openLink) tg.openLink(encUrl); else window.open(encUrl, "_blank"); };
+  }
+  b.append(hv, pr, ch, cta);
+  return b;
+}
+function toast(text, withBot) {
+  const old = document.getElementById("toast"); if (old) old.remove();
+  const d = el("div", ""); d.id = "toast";
+  d.style.cssText = "position:fixed;left:14px;right:14px;bottom:86px;background:#212124;color:#fff;border-radius:12px;padding:14px;z-index:20;font-size:14px;line-height:1.4";
+  d.append(el("div", "", text));
+  if (withBot) {
+    const b = el("button", "cta", tt().toBot); b.style.cssText = "margin-top:10px;width:100%";
+    b.onclick = () => { if (tg && tg.close) tg.close(); else openTg("https://t.me/" + botName()); };
+    d.append(b);
+  }
+  document.body.append(d);
+  setTimeout(() => { if (d.parentNode) d.remove(); }, withBot ? 12000 : 4000);
+}
+async function sendLead(x, btn) {
+  const fallback = () => openTg("https://t.me/" + botName() + "?start=" + (x.kind === "own" ? "car_" : "enc_") + x.id);
+  if (x.kind === "own" || !(tg && tg.initData)) { fallback(); return; }
+  const old = btn.textContent; btn.textContent = tt().sending; btn.disabled = true;
+  try {
+    const r = await fetch("api/lead", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({id: x.id, init: tg.initData})});
+    const j = await r.json();
+    if (j && j.ok) { toast(tt().sent, true); btn.textContent = "✓"; setTimeout(() => { btn.textContent = old; btn.disabled = false; }, 4000); return; }
+  } catch (e) {}
+  btn.textContent = old; btn.disabled = false; fallback();
+}
+async function detailLoad(v) {
+  const x = v.item;
+  if (x.kind === "own" || v.loaded) return;
+  v.loaded = true;
+  try {
+    const r = await fetch("api/encar_detail?id=" + encodeURIComponent(x.id), {cache: "no-store"});
+    const j = await r.json();
+    if (j && !j.error) {
+      v.item = Object.assign({}, x, {trans: j.trans, color: j.color, cc: j.cc, km: j.km || x.km, fuel: j.fuel || x.fuel,
+        year: j.year || x.year, price_krw: j.price_krw || x.price_krw, price_usd: j.price_usd || x.price_usd, title: j.title || x.title});
+      v.imgs = j.images || []; v.imgsD = j.imagesd || [];
+      v.item.dealer = j.dealer || {}; v.item.url = j.url || ("https://fem.encar.com/cars/detail/" + x.id);
+      meta = {manager: j.manager || meta.manager, bot: j.bot || meta.bot};
+      if (cur() === v) render(true);
+    }
+  } catch (e) {}
+}
+
+function render(keep) {
+  const v = cur();
+  document.documentElement.lang = lang;
+  $("lu").className = lang === "uz" ? "on" : "";
+  $("lr").className = lang === "ru" ? "on" : "";
+  $("le").className = lang === "en" ? "on" : "";
+  $("lk").className = lang === "ko" ? "on" : "";
+  $("q").placeholder = tt().search;
+  $("bk").style.display = stack.length > 1 ? "" : "none";
+  $("ht").textContent = "";
+  if (stack.length > 1) $("ht").textContent = ""; else { $("ht").append("AUTO ", el("b", "", "KOREA"), " HUB"); }
+  $("fv").textContent = Object.keys(favs).length ? "❤️" : "♡";
+  if (tg && tg.BackButton) { try { stack.length > 1 ? tg.BackButton.show() : tg.BackButton.hide(); } catch (e) {} }
+  const y = keep ? window.scrollY : 0;
+  const m = $("main"); m.textContent = "";
+  const bw = $("barwrap"); bw.textContent = "";
+  if (v.v === "home") viewHome(m);
+  else if (v.v === "brands") viewBrands(m, v);
+  else if (v.v === "models") viewModels(m, v);
+  else if (v.v === "cmodels") viewCModels(m, v);
+  else if (v.v === "list") viewList(m, v);
+  else if (v.v === "own") viewOwn(m, v);
+  else if (v.v === "favs") viewFavs(m);
+  else if (v.v === "trust") { viewTrust(m); if (!TRUST) trustLoad(); }
+  else if (v.v === "detail") { viewDetail(m, v); bw.append(barFor(v.item)); if (!keep) { detailLoad(v); costsLoad(); inspLoad(v); } }
+  if (keep) window.scrollTo(0, y);
+}
+
+$("bk").onclick = back;
+if (tg && tg.BackButton) { try { tg.BackButton.onClick(back); } catch (e) {} }
+$("fv").onclick = () => { if (cur().v !== "favs") push({v: "favs"}); };
+function setLang(l) { lang = l; try { localStorage.setItem("lang", l); } catch (e) {} render(true); }
+$("lu").onclick = () => setLang("uz");
+$("lr").onclick = () => setLang("ru");
+$("le").onclick = () => setLang("en");
+$("lk").onclick = () => setLang("ko");
+let st = null;
+$("q").oninput = e => {
+  const s = e.target.value;
+  if (cur().v === "own") { render(true); return; }
+  clearTimeout(st);
+  st = setTimeout(() => {
+    const t = cur();
+    if (s.trim()) {
+      if (t.v === "list" && t.search) { t.q = s.trim(); encLoad(t, true); }
+      else pushList({search: true, q: s.trim(), title: s.trim()});
+    } else if (t.v === "list" && t.search) back();
+  }, 600);
+};
+$("q").addEventListener("keydown", e => { if (e.key === "Enter") { e.target.blur(); } });
+
+async function load(silent) {
+  if (!silent) failed = false;
+  try {
+    const r = await fetch("api/cars", {cache: "no-store"});
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    data = await r.json(); loaded = true; failed = false;
+    meta = {manager: meta.manager || data.manager, bot: meta.bot || data.bot};
+  } catch (e) { if (!loaded) failed = true; }
+  if (["own", "favs"].indexOf(cur().v) >= 0 || (cur().v === "list" && cur().pecha)) render(true);
+}
+document.addEventListener("visibilitychange", () => { if (!document.hidden) load(true); });
+
+render();
+load();
+try { if (!sessionStorage.getItem("hit")) { sessionStorage.setItem("hit", "1"); fetch("api/hit", {cache: "no-store"}).catch(() => {}); } } catch (e) { fetch("api/hit").catch(() => {}); }
+</script>
+</body>
+</html>
