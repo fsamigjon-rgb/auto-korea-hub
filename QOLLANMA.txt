@@ -1,0 +1,254 @@
+AUTO KOREA HUB — o'rnatish (Termux, Android)
+=============================================
+
+1) TOKEN OLISH (yangi bot ochish SHART EMAS — mavjud AUTO KOREA HUB botingiz ishlatiladi)
+   Telegramda @BotFather → /mybots → AUTO KOREA HUB → API Token
+   Token ko'rinishi: 123456:ABC...
+   Shu token boshqa joyda (eski kod, boshqa telefon) ishlab turgan bo'lsa — uni to'xtating.
+
+2) TERMUXDA TAYYORLASH (bir marta)
+   pkg update -y && pkg install -y python unzip
+   termux-setup-storage
+
+3) FAYLLARNI OCHISH
+   auto_korea_hub.zip ni telefonga yuklab oling (Download papkasiga), keyin:
+   cd ~ && f=$(ls -t ~/storage/downloads/auto_korea_hub*.zip | head -1) && unzip -o "$f" -d ~
+   cd auto_korea_hub
+   (Eng YANGI zip ochiladi. Shu nomli zip ko'p bo'lsa ham adashmaydi.)
+
+   YANGILASH (keyingi versiyalar): yangi zipni yuklab oling, so'ng
+       bash ~/auto_korea_hub/update.sh
+   U eng yangi zipni o'zi topadi va o'rnatadi. config.py (token) va baza O'ZGARMAYDI.
+   Ishga tushganda ekranda «>>> AUTO KOREA HUB versiya rNN» yozuvi chiqadi — qaysi versiya
+   ishlayotganini shu yerdan bilasiz.
+
+4) TOKENNI YOZISH
+   nano config.py
+   BOT_TOKEN = "..." ichiga tokenni qo'ying.  Saqlash: Ctrl+O, Enter, Ctrl+X
+
+5) ISHGA TUSHIRISH
+   bash start.sh
+
+6) O'ZINGIZNI ADMIN QILISH (config.py ni tahrirlash shart emas)
+   Admin hali yo'q bo'lsa, bot ishga tushganda Termux ekranida shunday yozuv chiqadi:
+       ADMIN YO'Q  →  Telegramda botga yozing:   /admin 123456
+   Shu kodni Telegramda botga yozing (/admin 123456) — siz admin bo'lasiz va menyuda
+   «🔗 Encar'dan qo'shish», «➕ Mashina qo'shish» va boshqa tugmalar chiqadi.
+   Kod bir marta ishlaydi, bot qayta ishga tushganda yangi kod chiqadi (admin bo'lgach chiqmaydi).
+   (Eski usul ham ishlaydi: /id → raqamni config.py dagi ADMIN_IDS = [raqam] ga yozish.)
+
+«409 Conflict ... only one bot instance is running» XATOSI
+   Bu shu token bilan bot BOSHQA joyda ham ishlayotganini bildiradi (boshqa telefon, ikkinchi Termux oynasi,
+   kompyuter). Bitta token bilan bitta nusxa ishlashi mumkin.
+   • Shu telefondagi eski nusxa: yangi start.sh ni ishga tushirsangiz, bot o'zi to'xtatadi.
+   • Boshqa telefon/kompyuterda ishlayotgan bo'lsa va uni to'xtata olmasangiz:
+     @BotFather → /mybots → AUTO KOREA HUB → API Token → Revoke current token,
+     keyin YANGI tokenni faqat kerakli telefondagi config.py ga yozing. Eski joydagi bot o'zi o'chadi.
+
+24 SOAT ISHLASHI UCHUN
+   • Sozlamalar → Ilovalar → Termux → Batareya → «Cheklanmagan» (Unrestricted)
+   • Termux bildirishnomasida «Acquire wakelock» yoniq tursin (start.sh o'zi yoqadi)
+   • Telefon zaryadda va internetda bo'lsin
+   • Bot yiqilsa start.sh uni 5 soniyada o'zi qayta ko'taradi
+   • Telefon o'chib yonganda ham o'zi ishga tushsin desangiz: F-Droid'dan
+     «Termux:Boot» o'rnating, bir marta oching, keyin:
+       mkdir -p ~/.termux/boot
+       echo 'bash ~/auto_korea_hub/start.sh' > ~/.termux/boot/autohub.sh
+
+VEB-KATALOG (MINI APP) — chiroyli sahifa, bot bazasidan o'zi to'ldiriladi
+   Qo'lda HTML yozish shart emas: mashina qo'shsangiz/sotildi desangiz, sahifa o'zi yangilanadi
+   (qidiruv, holat filtri, rasmlar galereyasi, UZ/RU, «So'rov qoldirish» va «Menejer» tugmalari).
+   Yoqish (bir marta, telefonda):
+       pkg install cloudflared
+   Botni qayta ishga tushiring (bash start.sh). Bot o'zi:
+     • kichik veb-server ochadi (port 8080),
+     • cloudflared orqali uni internetga chiqaradi (domen yoki server KERAK EMAS),
+     • Telegramdagi chap pastki tugmani va menyudagi «🌐 Katalog (Mini App)» ni yangi manzilga o'zi o'zgartiradi,
+     • manzilni adminga xabar qilib yuboradi.
+   Muhim: bepul tunnel manzili bot har qayta ishga tushganda O'ZGARADI. Bot tugmalarni o'zi yangilaydi,
+   lekin mijozlarda eski tugma bir muddat qolishi mumkin (ular botga /start yozsa yangilanadi).
+   Doimiy manzil kerak bo'lsa: o'z domeningiz/serveringiz bo'lsa config.py ga qo'shing:
+       PUBLIC_URL = "https://katalog.sizning-domen.uz"
+   O'chirish: config.py ga  MINIAPP = False
+   Sahifa dizayni: webapp/index.html (tahrirlasangiz darrov ishlaydi). Rasmlar cache/ papkasida saqlanadi.
+   Tunnel ochilmasa: bot.log ni ko'ring yoki menga yuboring. Bot esa tunnelsiz ham odatdagidek ishlayveradi.
+
+ENCAR'DAN MASHINA QO'SHISH (eng tez yo'l)
+   «🔗 Encar'dan qo'shish» → Encar'dagi mashina linkini yuboring
+   (masalan https://fem.encar.com/cars/detail/12345678 yoki faqat raqam).
+   Bot o'zi oladi: model (koreyscha nomlar inglizchaga o'giriladi), yil, narx,
+   yurgan masofasi, yoqilg'i, uzatma, rang, dvigatel hajmi va rasmlar (10 tagacha).
+   Keyin siz:
+     • Holatni tugmadan tanlaysiz: Butun / Yengil / Pachoq  (SHART)
+     • Narxni o'zgartirasiz: yangi narxni yozasiz (230 = 230만원). Encar narxi — diler narxi,
+       o'zingizning eksport narxingizni yozing.
+     • Nomni o'zgartirmoqchi bo'lsangiz: yangi nomni yozing
+     • Izoh: «izoh: matn» deb yozing
+     • «✅ E'lon qilish»
+   Bir xil Encar mashinasi ikki marta qo'shilmaydi.
+   Mashina kartasida faqat sizga (admin/sotuvchi) «🔗 Encar» tugmasi ko'rinadi, mijozga ko'rinmaydi.
+
+   Agar «Encar'dan olib bo'lmadi» chiqsa: admin botga  /encartest 12345678  deb yozadi
+   (haqiqiy mashina raqami bilan) va chiqqan natijani menga yuboradi.
+
+MASHINA QO'SHISH QO'LDA (admin / sotuvchi)
+   «➕ Mashina qo'shish» → rasmlarni yuboring → bitta xabarda yozing:
+       Kia K5 DL3
+       2020
+       520            (= 520만원 = 5,200,000 ₩)
+       pachoq         (yengil / pachoq / butun)
+       85000          (km — ixtiyoriy)
+       LPG, o'ng tomoni urilgan   (izoh — ixtiyoriy)
+   → «✅ E'lon qilish»
+
+MIJOZ ENCAR'DAN QIDIRADI (yangi, r9)
+   Menyudagi «🌍 Encar'dan qidirish» tugmasi: mijoz "Sonata 2020", "Kia K5",
+   "Grandeur 2019-2022" deb yozadi, bot Encar'dan 5 tadan rasm, yil, probeg,
+   narx bilan chiqaradi. Har bir mashinada «Menejerga yozish» tugmasi bor
+   (xabar tayyor holda). Sotuvchi/admin esa «➕ Katalogga qo'shish» ni ham ko'radi.
+   Katalogda mashina topilmasa, bot «Encar'dan qidirish» ni taklif qiladi.
+   Narxga o'z foydangizni qo'shish: config.py da ES_MARKUP_PCT = 8  (8% ustama).
+   Tekshirish (admin): /encarq sonata 2020  — Encar javobini ko'rsatadi.
+
+MINI APP KATALOGI (r12) — bo'limlar
+   🇰🇷 Koreya bozori: Koreya brendlari (Hyundai, Kia, Genesis, ...) va import brendlar
+        (Mercedes, BMW, Audi, ...) → brendni bosing → model (Sonata, K5, ...) → mashinalar.
+        Har bir ro'yxatda saralash: Yangi / Arzon / Probeg kam / Yil. Yuqorida qidiruv ham bor.
+   ⚡ Elektromobil: faqat elektr mashinalar, brend → model bo'yicha (Ioniq 5, EV6, Tesla, ...).
+   🔧 Pecha: eksport uchun eng arzon mashinalar (Encar'dan, arzonidan boshlab). Narx chegarasi
+        tugmalari: ₩1M, ₩2M, ₩3M, ₩5M, ₩10M, ₩15M. Tepasida — o'zingiz qo'shgan PACHOQ mashinalar
+        (botda «➕ Mashina qo'shish» → holat «pachoq») shu bo'limda ham chiqadi.
+   ⭐ Bizning mashinalar: o'zingiz qo'shgan barcha mashinalar.
+   «💬 So'rov yuborish» mijozni sizga (menejer) tayyor xabar bilan olib boradi.
+   Eslatma: Encar'da haqiqiy "avtomobil qabristoni (폐차장)" mashinalari yo'q, "Pecha" bo'limi
+   Encar'dagi eng arzon e'lonlarni ko'rsatadi. Qabriston mashinalarini o'zingiz qo'shasiz.
+
+MIJOZ SO'ROVLARI VA MIJOZLAR BAZASI (r13)
+   Katalogda mijoz «📩 So'rov qoldirish» ni bossa, bot ochiladi va SIZGA (adminlarga) DARHOL
+   xabar keladi: mashina, narx, Encar havolasi, mijozning profili va «💬 Mijozga yozish» tugmasi.
+   Mijoz telefon raqamini yuborsa, sizga ikkinchi xabar keladi.
+   Xabar @MuhammadHamza802 akkauntiga kelishi uchun: o'sha akkaunt botga /start yozsin, /id
+   bilan raqamini oling va config.py da qo'shing:  ADMIN_IDS = [5186625914, YANGI_ID]
+   (ID raqami bilan ishlaydi, username bilan emas).
+
+   Mijozlar bazasi: menyudagi «👥 Mijozlar bazasi» (yoki /users) — jami obunachilar, bugun / 7 / 30
+   kunda yangilari, faollari, botni bloklaganlar, raqam qoldirganlar, til (UZ/RU), Mini App ochilishlari,
+   so'rovlar soni, qayerdan kelgani va oxirgi 10 ta mijoz. «📥 CSV yuklab olish» tugmasi butun
+   bazani (ism, @username, telefon, sana) Excel'da ochiladigan fayl qilib yuboradi.
+   Baza telefonda autohub.db faylida saqlanadi, har kuni backups/ papkasiga zaxira olinadi.
+
+BOSHQA EKSPORTCHILARNI QO'SHISH
+   U botga /id yozadi → siz: /addseller 123456789
+   U o'z mashinalarini qo'shadi, so'rovlar unga va sizga keladi.
+
+BUYRUQLAR (admin)
+   /addseller ID   — sotuvchi qo'shish
+   /delseller ID   — sotuvchini o'chirish
+   /backup         — bazaning zaxira nusxasini Telegramga yuboradi
+   /encartest ID   — Encar bilan aloqani tekshirish
+   /encarq matn    — Encar qidiruvini tekshirish
+   /users          — mijozlar bazasi hisoboti
+   /id             — o'z ID raqamingiz
+
+KANALGA AVTOMATIK CHIQARISH
+   config.py da CHANNEL_ID = "@kanalingiz", botni kanalga admin qiling.
+
+FAYLLAR
+   autohub.db  — baza (mashinalar, mijozlar, so'rovlar). O'chirmang!
+   backups/    — har kungi avtomatik zaxira (oxirgi 7 kun)
+   bot.log     — xatolar jurnali
+   webapp/     — Mini App sahifasi (index.html)
+   cache/      — Mini App rasmlari (o'zi tozalanadi)
+
+──────── r14: YANGI DIZAYN (Karrot uslubi) ────────
+Mini App endi oq fon, to'q sariq tugmalar bilan:
+• Bosh sahifa: qidiruv + 12 ta bo'lim (Koreya, Import, SUV, Kichik, Elektro, Premium, Yuk/Van, Pecha, ₩3M/₩5M/₩10M gacha, Bizning)
+  va pastda "Hozir e'tiborga loyiq" — Encar'dan yangi mashinalar ("Boshqa mashinalar ↻" tugmasi bilan yana yuklanadi).
+• Mashinani bossangiz — to'liq sahifa: suratlar (suring, 1/N), xususiyatlar, menejer va pastda ♡ + narx + "So'rov qoldirish".
+• ♡ — tanlanganlar (telefonda saqlanadi).
+
+──────── r15: Encar tekshiruvi ────────
+• Bot ishga tushgach 6 soniyada adminga "✅ Encar ishlayapti" yoki "❌ Encar ishlamayapti + sabab" xabarini yuboradi.
+• Mini App'da xato chiqsa, sababi (masalan HTTP 403) kichik yozuvda ko'rinadi.
+• /probe <https havola> — telefondan istalgan sayt javobini tekshirish (boshqa saytlarni ulash uchun).
+
+──────── r16 ────────
+• HTTP 407 (proxy login talab qiladi) xatosi: bot endi proxy'siz, to'g'ridan-to'g'ri ulanishni o'zi sinaydi.
+
+──────── r17 ────────
+• Encar python so'rovini 407 bilan to'sgani aniqlandi (curl o'tadi). Bot endi 407/403 da Termux'dagi curl orqali ulanadi.
+
+──────── r18 ────────
+• Mini App tillari: UZ, RU, EN, 한 (koreys).
+
+──────── r19 ────────
+• 'So'rov qoldirish' endi Mini App ichidan to'g'ridan-to'g'ri yuboriladi (admin darhol xabar oladi).
+• Menejer nomi bot nomi bo'lsa, avtomatik @MuhammadHamza802 ga almashtiriladi.
+• Mini App tillari: UZ, RU, EN, 한. Tugmalar kattalashtirildi.
+
+──────── r20 ────────
+• Tezlik: rasmlar to'g'ridan-to'g'ri Encar CDN'dan, bosh sahifa oldindan yuklanadi, kutish paytida skelet, ulanish qayta ishlatiladi.
+• Encar mashinasida sotuvchi (diler) ma'lumoti va telefon — mijoz to'g'ridan-to'g'ri sotuvchiga qo'ng'iroq qiladi.
+• O'zimizning mashinalarda — sotuvchining o'z username'iga yozish.
+
+──────── r21: yangi mijoz ro'yxatdan o'tishi ────────
+Yangi mijoz botga kirib tilni tanlagach 3 ta savol oladi: 1) Ism, 2) Telegram username (avtomatik taklif qilinadi), 3) Telefon (tugma yoki yozib; 'Keyinroq' bilan o'tkazib yuborsa ham bo'ladi).
+• Admin darhol '🆕 Yangi mijoz' xabarini oladi (ism, @username, telefon, ID).
+• /users — Ro'yxatdan o'tganlar soni; CSV'da full_name, username, telefon ustunlari.
+• Admin va sotuvchilardan so'ralmaydi. O'chirish: config.py ga REGISTRATION = False yozing.
+
+──────── r22 ────────
+• 'Katalog (Mini App)' tugmasi endi har bosilganda joriy (yangi) manzilli tugma yuboradi — eskirgan tugma muammosi tugaydi.
+• Tunnel manzili telefonda ochilishi tekshirilgandan keyingina e'lon qilinadi (ERR_NAME_NOT_RESOLVED kamayadi).
+
+──────── r23 ────────
+• 'Katalog (Mini App)' tugmasi yana to'g'ridan-to'g'ri ochadi. Adminga havola xabari ENDI KELMAYDI.
+• Tunnel manzili o'zgarganda so'nggi 3 kunda faol mijozlarning tugmasi jimgina yangilanadi.
+• DOIMIY MANZIL (tavsiya): o'z domeningiz bo'lsa, Cloudflare Zero Trust'da tunnel yarating (Public hostname → http://localhost:8080),
+  config.py ga yozing:  PUBLIC_URL = "https://katalog.sizningdomen.com"  va  CF_TUNNEL_TOKEN = "eyJ..."  — manzil hech qachon o'zgarmaydi.
+
+──────── r24: 4 ta yangi funksiya ────────
+1) YETIB KELGAN NARX (Mini App, mashina sahifasida): mamlakat tanlanadi (UZ/KZ/KG/TJ/RU), narx = mashina + Koreya xarajati + xizmat haqi + dengiz yo'li + bojxona %.
+   DIQQAT: boshlang'ich raqamlar TAXMINIY. O'zingiznikini kiriting:
+   /costs                      — hozirgi qiymatlar
+   /setcost fees 300           — Koreyadagi xarajat ($)
+   /setcost commission 450     — sizning xizmat haqingiz ($)
+   /setcost uz freight 2300    — O'zbekiston uchun dengiz yo'li ($)
+   /setcost uz duty 25         — O'zbekiston uchun bojxona (%)
+2) BUYURTMA KUZATUVI: /neworder @username Mashina nomi  (mijoz botga /start qilgan bo'lishi kerak).
+   Yoki mijoz so'rovi xabaridagi «📦 Buyurtma ochish» tugmasi. Holat tugmalari: sotib olindi → port → kema → bojxona → yetib keldi.
+   Har o'zgarishda mijozga avtomatik xabar boradi. Mijoz: «📦 Buyurtmalarim». /orders — ro'yxat.
+3) TEKSHIRUV HISOBOTI (Mini App): avariya, ta'mir, almashtirilgan panellar, garov/xatlov. Encar JSON tuzilishi tekshirilmagan —
+   ishlamasa: /inspect <encar_id> natijasini menga yuboring.
+4) ISHONCH BO'LIMI (Mini App, 🏆): yetkazilgan/sotilgan soni, sotilgan mashinalar, haqiqiy fikrlar.
+   Fikr faqat «Yetib keldi» holatidan keyin mijoz baho bersa so'raladi; sizga keladi, «E'lon qilish» bossangiz ko'rinadi.
+
+──────── r24b: bojxona formulalari ────────
+Bojxona endi mashina yoshi va dvigatel hajmi (cc) bo'yicha FORMULA bilan hisoblanadi (2026 manbalar, TAXMINIY):
+ UZ: 15% (7 yoshdan katta: 40%) + $0.4/cc, QQS 12%, utilizatsiya 30/120/180/240/300 BRV, rasmiylashtirish 1%
+ RU: yagona stavka €/cc (3-5 yosh va 5+ jadvali), utilsbor 3400/5200 ₽; 3 yoshgacha 48% (minimum €/cc hisobga olinmagan)
+ KZ: yagona stavka €/cc, 3 yoshgacha max(48%, €3.5/cc); utilizatsiya taxminiy ~757 000 ₸
+ KG: 7 yoshgacha max(20%, €0.5/cc), 7+ €2/cc; QQS 12%; 0.4% yig'im
+ TJ: ma'lumot topilmadi — /setcost tj duty 20 (foiz)
+Kurslarni yangilang: /setcost rate eur 1.1 | uzs 12200 | rub 85 | kzt 520 | brv 412000
+Dengiz yo'li (UZ): konteyner $1500-2200, avtovoz $1800-2500. /setcost uz freight 2000
+
+──────── r25: tunnel o'zini tuzatadi ────────
+Mini App manzili ochilmay qolsa (ERR_NAME_NOT_RESOLVED), bot 45 soniyada bir tekshiradi; ~3 daqiqa javob bo'lmasa tunnelni
+o'zi qayta ochadi, yangi manzilni mijozlarning menyu tugmasiga avtomatik yangilaydi.
+O'z telefoningizda: Sozlamalar → Ulanishlar → Boshqa ulanish sozlamalari → Shaxsiy DNS → one.one.one.one (DNS xatosini kamaytiradi).
+Doimiy yechim: o'z domeningiz + CF_TUNNEL_TOKEN + PUBLIC_URL.
+
+──────── r26: bo'limlarda mashina chiqmasa ────────
+Encar yoqilg'i/narx/model filtrli so'rovni rad etsa (HTTP 404), bot endi filtrsiz so'rov yuborib, natijani o'zi saralaydi (elektro, narx, model nomi).
+Diagnostika: botga /qtest yozing — Encar qaysi so'rov turini qabul qilishini ko'rsatadi (natijani menga yuboring).
+
+──────── r27: token faqat config.py dan ────────
+Avval muhit o'zgaruvchisi BOT_TOKEN (boshqa botdan qolgan bo'lishi mumkin) config.py ustidan yozib yuborardi, shuning uchun AUTO KOREA HUB boshqa bot nomida ishga tushardi.
+Endi token config.py dan olinadi.
+
+──────── r28: 24/7 bitta buyruq ────────
+Ishga tushirish / qayta ishga tushirish (boshqa botlarga tegmaydi):   bash ~/auto_korea_hub/run24.sh
+Telefon qayta yonganda o'zi ishga tushishi (bir marta):               bash ~/auto_korea_hub/run24.sh install   (Termux:Boot kerak)
+Holatni ko'rish:                                                      bash ~/auto_korea_hub/run24.sh status
+Telefonda bir marta: Termux → Batareya → "Cheklovsiz"; Dasturchi parametrlari → "Disable child process restrictions".
